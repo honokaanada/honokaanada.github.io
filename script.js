@@ -4,19 +4,20 @@ class Item {
     }
 }
 class TimelineItem {
-    constructor(title, location, period, details) {
+    constructor(title, location, country, period, details) {
         this.title = title;
         this.location = location;
+        this.country = country;
         this.period = period;
         this.details = details;
     }
     static fromJSON(json) {
-        return new TimelineItem(json.title, json.location, json.period, json.details);
+        return new TimelineItem(json.title, json.location, json.country, json.period, json.details);
     }
     toHTML() {
         const item = document.createElement("div");
         item.classList.add("timeline-item");
-        const locationAndPeriod = this.location ? `${this.location} | <i>${this.period}</i>` : `<i>${this.period}</i>`;
+        const locationAndPeriod = this.country ? `${this.location} | ${this.country} | <i>${this.period}</i>` : this.location ? `${this.location} | <i>${this.period}</i>` : `<i>${this.period}</i>`;
         const detailsHTML = this.details.length === 1
             ? `<p>${this.details[0]}</p>`
             : "<ul>" + this.details.map((line) => `<li><p>${line}</p></li>`).join("") + "</ul>";
@@ -54,16 +55,17 @@ class PublicationItem {
     }
 }
 class Data {
-    constructor(bioShort, bioLong, news, education, publications, workExperience) {
+    constructor(bioShort, bioLong, news, education, researchVisits, publications, workExperience) {
         this.bioShort = bioShort;
         this.bioLong = bioLong;
         this.news = news;
         this.education = education;
+        this.researchVisits = researchVisits;
         this.publications = publications;
         this.workExperience = workExperience;
     }
     static fromJSON(json) {
-        return new Data(json.bio.short, json.bio.long, json.news, json.education.map((item) => TimelineItem.fromJSON(item)), Object.fromEntries(Object.entries(json.publications).map(([pubType, pubList]) => [pubType, pubList.map(PublicationItem.fromJSON)])), json.workExperience.map((item) => TimelineItem.fromJSON(item)));
+        return new Data(json.bio.short, json.bio.long, json.news, json.education.map((item) => TimelineItem.fromJSON(item)), json.researchVisits.map((item) => TimelineItem.fromJSON(item)), Object.fromEntries(Object.entries(json.publications).map(([pubType, pubList]) => [pubType, pubList.map(PublicationItem.fromJSON)])), json.workExperience.map((item) => TimelineItem.fromJSON(item)));
     }
 }
 function loadDataFromJson() {
@@ -87,6 +89,11 @@ function loadDataFromJson() {
         data.education.forEach(item => {
             const eduItem = item.toHTML();
             educationList.appendChild(eduItem);
+        });
+        // Populate research visits section
+        const researchVisitsList = document.getElementById("research-visits-list");
+        data.researchVisits.forEach(item => {
+            researchVisitsList.appendChild(item.toHTML());
         });
         // Populate publications section
         const publicationTypes = ["journal", "conference", "domestic", "preprint", "award"];
@@ -127,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const navbarElement = document.querySelector('.navbar');
             // Adjust scroll position
             window.scrollTo({
-                top: targetElement.offsetTop - navbarElement.offsetHeight,
+                top: targetElement.offsetTop - navbarElement.offsetHeight, // Adjusted for navbar height
                 behavior: 'smooth'
             });
         });

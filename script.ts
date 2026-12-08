@@ -9,18 +9,19 @@ class TimelineItem implements Item {
     constructor(
         public title: string,
         public location: string | undefined,
+        public country: string | undefined,
         public period: string,
         public details: string[],
     ) {}
 
     static fromJSON(json: any): TimelineItem {
-        return new TimelineItem(json.title, json.location, json.period, json.details);
+        return new TimelineItem(json.title, json.location, json.country, json.period, json.details);
     }
 
     toHTML(): HTMLElement {
         const item = document.createElement("div");
         item.classList.add("timeline-item");
-        const locationAndPeriod = this.location ? `${this.location} | <i>${this.period}</i>` : `<i>${this.period}</i>`;
+        const locationAndPeriod = this.country ? `${this.location} | ${this.country} | <i>${this.period}</i>` : this.location ? `${this.location} | <i>${this.period}</i>` : `<i>${this.period}</i>`;
         const detailsHTML = this.details.length === 1 
             ? `<p>${this.details[0]}</p>`
             : "<ul>" + this.details.map((line: string) => `<li><p>${line}</p></li>`).join("") + "</ul>";
@@ -69,6 +70,7 @@ class Data {
         public bioLong: string,
         public news: string[],
         public education: TimelineItem[],
+        public researchVisits: TimelineItem[],
         public publications: Record<PublicationType, PublicationItem[]>,
         public workExperience: TimelineItem[],
     ) {}
@@ -78,6 +80,7 @@ class Data {
             json.bio.long,
             json.news,
             json.education.map((item: any) => TimelineItem.fromJSON(item)),
+            json.researchVisits.map((item: any) => TimelineItem.fromJSON(item)),
             Object.fromEntries(
                 Object.entries(json.publications as {[key: string]: string[]}).map(
                     ([pubType, pubList]: [string, string[]]) => [pubType, pubList.map(PublicationItem.fromJSON)])) as Record<PublicationType, PublicationItem[]>,
@@ -110,6 +113,12 @@ function loadDataFromJson(): void {
             data.education.forEach(item => {
                 const eduItem = item.toHTML();
                 educationList.appendChild(eduItem);
+            });
+
+            // Populate research visits section
+            const researchVisitsList = document.getElementById("research-visits-list") as HTMLElement;
+            data.researchVisits.forEach(item => {
+                researchVisitsList.appendChild(item.toHTML());
             });
             
             // Populate publications section

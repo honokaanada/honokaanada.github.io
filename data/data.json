@@ -1,12 +1,9 @@
 {
     "bio": {
         "short": "PhD Student at The University of Tokyo",
-        "long": "I am a PhD student at the <a target=\"_blank\" href=\"https://www.is.s.u-tokyo.ac.jp/\">Department of Computer Science</a>, <a target=\"_blank\" href=\"https://www.u-tokyo.ac.jp/en/index.html\">The University of Tokyo</a>, advised by <a target=\"_blank\" href=\"https://sites.google.com/site/shinyaty/home\">Prof. Shinya Takamaeda-Yamazaki</a>. From August to December 2026, I am a visiting research student at <a target=\"_blank\" href=\"https://www.ntu.edu.sg/\">Nanyang Technological University (NTU)</a>, advised by <a target=\"_blank\" href=\"https://sites.google.com/view/wyb\">Prof. Wei Yang Bryan Lim</a>. I am also a part-time researcher at the <a target=\"_blank\" href=\"https://aip.riken.jp/labs/phys_intel/ai_computing/\">AI Computing Team</a>, <a target=\"_blank\" href=\"https://aip.riken.jp/\">RIKEN AIP</a>."
+        "long": "I am a PhD student at the <a target=\"_blank\" href=\"https://www.is.s.u-tokyo.ac.jp/\">Department of Computer Science</a>, <a target=\"_blank\" href=\"https://www.u-tokyo.ac.jp/en/index.html\">The University of Tokyo</a>, advised by <a target=\"_blank\" href=\"https://sites.google.com/site/shinyaty/home\">Prof. Shinya Takamaeda-Yamazaki</a>. I am also a part-time researcher at the <a target=\"_blank\" href=\"https://aip.riken.jp/labs/phys_intel/ai_computing/\">AI Computing Team</a>, <a target=\"_blank\" href=\"https://aip.riken.jp/\">RIKEN AIP</a>."
     },
-    "news": [
-        "<b>Oct. 2026:</b> I will present our work <a target=\"_blank\" href=\"https://arxiv.org/abs/2505.23246v3\">\"TRIP-Shapley: Propagation-Aware Contribution Attribution Framework for Peer-to-Peer Federated Learning\"</a> at <a target=\"_blank\" href=\"https://www.acml-conf.org/2026/\">ACML 2026</a>. See you soon in Melbourne! Paper is now available on <a target=\"_blank\" href=\"https://arxiv.org/abs/2505.23246v3\">arXiv</a>.",
-        "<b>Sep. 2026:</b> I will present our work <a target=\"_blank\" href=\"https://arxiv.org/abs/2610.22996\">\"TALLOP: Joint Optimization of Local Training and Communication Compression for Time-Constrained Federated Learning\"</a> at <a target=\"_blank\" href=\"https://www.cloud-conf.net/icpads2026/\">ICPADS 2026</a>. See you soon in Tokyo! Paper is now available on <a target=\"_blank\" href=\"https://arxiv.org/abs/2610.22996\">arXiv</a>."
-    ],
+    "news": [],
     "education": [
         {
             "title": "Ph.D. in Computer Science (<i>in progress</i>)",
@@ -32,6 +29,26 @@
             "details": [
                 "<b>Supervisor</b>: <a target=\"_blank\" href=\"https://sites.google.com/site/shinyaty/home\">Prof. Shinya Takamaeda-Yamazaki</a>",
                 "<b>Senior thesis</b>: \"Hardware-Efficient Transfer Learning via Lightweight Edge-Popup Algorithm\" (軽量Edge-Popupアルゴリズムによるハードウェア効率の高い転移学習)"
+            ]
+        }
+    ],
+    "researchVisits": [
+        {
+            "title": "Visiting Research Student",
+            "location": "Nanyang Technological University (NTU)",
+            "country": "Singapore",
+            "period": "Aug. 2026 - Dec. 2026",
+            "details": [
+                "<b>Supervisor</b>: <a target=\"_blank\" href=\"https://sites.google.com/view/wyb\">Prof. Wei Yang Bryan Lim</a>"
+            ]
+        },
+        {
+            "title": "Research Intern",
+            "location": "Chulalongkorn University",
+            "country": "Bangkok, Thailand",
+            "period": "Feb. 2024 - Mar. 2024",
+            "details": [
+                "<b>Supervisor</b>: <a target=\"_blank\" href=\"https://ekapolc.github.io/\">Prof. Ekapol Chuangsuwanich</a>"
             ]
         }
     ],
